@@ -14,6 +14,8 @@ func add_card(card: Card):
 	add_child(new_card)
 
 func discard_card(card: CardUI):
+	card.animation_player.play("exit")
+	await card.animation_player.animation_finished
 	card.queue_free()
 
 func disable_hand():

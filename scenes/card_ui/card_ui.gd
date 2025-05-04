@@ -22,9 +22,11 @@ const DRAGGING_STYLEBOX := preload("res://resources/themes/card_dragging_stylebo
 
 @onready var drop_point_detector: Area2D = $DropPointDetector
 @onready var card_state_machine: CardStateMachine = $CardStateMachine
-@onready var cost: Label = $Cost
-@onready var icon: TextureRect = $Icon
-@onready var bg: Panel = $BG
+@onready var bg: Panel = $Card/BG
+@onready var cost: Label = $Card/Cost
+@onready var icon: TextureRect = $Card/Icon
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 
 var original_index := 0
 var targets: Array[Node]
