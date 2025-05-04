@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://bucylejkdx0ac"]
+
+[ext_resource type="Texture2D" uid="uid://ck1t4hdip6xrl" path="res://art/tile_0119.png" id="1_ungqh"]
+[ext_resource type="Script" uid="uid://jvn86oriiv6k" path="res://characters/warrior/cards/warrior_axe_attack.gd" id="1_wba1x"]
+[ext_resource type="AudioStream" uid="uid://b1vpjjmi5cj3n" path="res://art/axe.ogg" id="3_6uoki"]
+
+[resource]
+script = ExtResource("1_wba1x")
+id = "warrior_battle_axe"
+type = 0
+target = 1
+cost = 1
+sound = ExtResource("3_6uoki")
+icon = ExtResource("1_ungqh")
+tool_tip = "[center]Deal [color=\"f44\"]6[/color] Damage[/center]"
+metadata/_custom_type_script = "uid://dracp0r3j6p0o"

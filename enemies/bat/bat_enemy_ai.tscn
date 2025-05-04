@@ -1,0 +1,39 @@
+[gd_scene load_steps=11 format=3 uid="uid://dgqpdyxymvpn0"]
+
+[ext_resource type="Script" uid="uid://umr6wavgtqk0" path="res://scenes/enemy/enemy_action_picker.gd" id="1_hwltk"]
+[ext_resource type="Script" uid="uid://64i3uw6ayi5i" path="res://enemies/bat/bat_attack_action.gd" id="2_06k5i"]
+[ext_resource type="Texture2D" uid="uid://bfvi02kojsa00" path="res://art/tile_0103.png" id="3_s5kky"]
+[ext_resource type="Script" uid="uid://jldowla5ufjp" path="res://custom_resources/intent.gd" id="3_yq87b"]
+[ext_resource type="AudioStream" uid="uid://de2ryat1pxq6" path="res://art/enemy_attack.ogg" id="5_5laa2"]
+[ext_resource type="Script" uid="uid://chssx2g13jq2c" path="res://enemies/bat/bat_block_action.gd" id="5_xie56"]
+[ext_resource type="Texture2D" uid="uid://bi6pfjs32f820" path="res://art/tile_0101.png" id="6_njstc"]
+[ext_resource type="AudioStream" uid="uid://k8m4o3hlwm7l" path="res://art/enemy_block.ogg" id="8_6cpw6"]
+
+[sub_resource type="Resource" id="Resource_s5kky"]
+script = ExtResource("3_yq87b")
+value = ""
+icon = ExtResource("3_s5kky")
+metadata/_custom_type_script = "uid://jldowla5ufjp"
+
+[sub_resource type="Resource" id="Resource_w4dj0"]
+script = ExtResource("3_yq87b")
+value = ""
+icon = ExtResource("6_njstc")
+metadata/_custom_type_script = "uid://jldowla5ufjp"
+
+[node name="BatEnemyAi" type="Node"]
+script = ExtResource("1_hwltk")
+
+[node name="AttackAction" type="Node" parent="."]
+script = ExtResource("2_06k5i")
+intent = SubResource("Resource_s5kky")
+type = 1
+chance_weight = 3.0
+sound = ExtResource("5_5laa2")
+
+[node name="BlockAction" type="Node" parent="."]
+script = ExtResource("5_xie56")
+intent = SubResource("Resource_w4dj0")
+type = 1
+chance_weight = 1.0
+sound = ExtResource("8_6cpw6")

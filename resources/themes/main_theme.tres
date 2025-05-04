@@ -1,0 +1,34 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://b8tn7dab7sjcf"]
+
+[ext_resource type="StyleBox" uid="uid://dvydtyri42r5x" path="res://resources/themes/card_base_stylebox.tres" id="1_i4ejt"]
+[ext_resource type="StyleBox" uid="uid://cdnam4j4rbpqp" path="res://resources/themes/card_hover_stylebox.tres" id="1_yjg5f"]
+[ext_resource type="FontFile" uid="uid://dskmdk146n4rq" path="res://art/pixel_rpg.ttf" id="2_yjg5f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wthw"]
+bg_color = Color(0.631373, 0.34902, 0.321569, 0.517647)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.961131, 0.776698, 0.692114, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dagba"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtbu8"]
+bg_color = Color(0.631373, 0.34902, 0.321569, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.565712, 0.545934, 0.143825, 1)
+
+[resource]
+default_font = ExtResource("2_yjg5f")
+default_font_size = 6
+Button/styles/disabled = SubResource("StyleBoxFlat_0wthw")
+Button/styles/focus = SubResource("StyleBoxEmpty_dagba")
+Button/styles/hover = ExtResource("1_yjg5f")
+Button/styles/normal = ExtResource("1_i4ejt")
+Button/styles/pressed = SubResource("StyleBoxFlat_xtbu8")
+Panel/styles/panel = ExtResource("1_i4ejt")
+PanelContainer/styles/panel = ExtResource("1_i4ejt")

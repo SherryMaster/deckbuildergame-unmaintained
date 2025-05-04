@@ -1,0 +1,136 @@
+[gd_scene load_steps=21 format=3 uid="uid://c12whxl7c6xmq"]
+
+[ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ffvsa"]
+[ext_resource type="Script" uid="uid://d13t5sfnr8c7d" path="res://scenes/battle/battle.gd" id="1_kd6yx"]
+[ext_resource type="Script" uid="uid://c202fqr6a1yko" path="res://scenes/ui/hand.gd" id="2_0yh6x"]
+[ext_resource type="PackedScene" uid="uid://jax8rfc7kdvj" path="res://scenes/enemy/enemy.tscn" id="2_agsc7"]
+[ext_resource type="AudioStream" uid="uid://dpdenqqbovwfq" path="res://art/8_bit_iced_village_lofi.mp3" id="3_6ofp8"]
+[ext_resource type="PackedScene" uid="uid://cfb7eguinun7k" path="res://scenes/player/player.tscn" id="3_agsc7"]
+[ext_resource type="Resource" uid="uid://bqhtnee2c2ltb" path="res://characters/warrior/warrior.tres" id="4_oiw7q"]
+[ext_resource type="Script" uid="uid://b5qgjb4cyghvr" path="res://scenes/enemy/enemy_handler.gd" id="6_kd6yx"]
+[ext_resource type="Script" uid="uid://dcvnrfc26eyr3" path="res://scenes/ui/battle_ui.gd" id="7_icoan"]
+[ext_resource type="PackedScene" uid="uid://dqy8mt6efqcra" path="res://scenes/card_target_selector/card_target_selector.tscn" id="7_pll4o"]
+[ext_resource type="Resource" uid="uid://db6ub5dwg2856" path="res://enemies/crab/crab_enemy.tres" id="8_kd6yx"]
+[ext_resource type="Resource" uid="uid://cseh2ym6233dj" path="res://enemies/bat/bat_enemy.tres" id="9_w40i5"]
+[ext_resource type="PackedScene" uid="uid://6g7j7416vtm2" path="res://scenes/ui/mana_ui.tscn" id="11_fisqk"]
+[ext_resource type="Script" uid="uid://cjx2mlw7023qy" path="res://scenes/player/player_handler.gd" id="12_icoan"]
+[ext_resource type="Theme" uid="uid://b8tn7dab7sjcf" path="res://resources/themes/main_theme.tres" id="12_kd6yx"]
+[ext_resource type="PackedScene" uid="uid://cc1o5t2t4vkii" path="res://scenes/ui/tool_tip.tscn" id="12_mxe8n"]
+[ext_resource type="Script" uid="uid://bfpu0wxwk8w3i" path="res://scenes/ui/red_tint.gd" id="15_n6gaa"]
+[ext_resource type="Texture2D" uid="uid://c3p16hl2wpl6b" path="res://art/hollow_frame.png" id="16_6ofp8"]
+[ext_resource type="PackedScene" uid="uid://c0ntxgxxw3o7y" path="res://scenes/ui/battle_over_screen.tscn" id="18_mvulk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1qf1"]
+size = Vector2(256, 94)
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_kd6yx")
+char_stats = ExtResource("4_oiw7q")
+music = ExtResource("3_6ofp8")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.370364, 0.370364, 0.370364, 1)
+texture = ExtResource("1_ffvsa")
+centered = false
+
+[node name="CardDropArea" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropArea"]
+position = Vector2(128, 47)
+shape = SubResource("RectangleShape2D_p1qf1")
+debug_color = Color(0, 0.6, 0.701961, 0.109804)
+
+[node name="Player" parent="." instance=ExtResource("3_agsc7")]
+position = Vector2(47, 74)
+stats = ExtResource("4_oiw7q")
+
+[node name="CardTargetSelector" parent="." instance=ExtResource("7_pll4o")]
+
+[node name="EnemyHandler" type="Node2D" parent="."]
+script = ExtResource("6_kd6yx")
+
+[node name="Crab" parent="EnemyHandler" instance=ExtResource("2_agsc7")]
+position = Vector2(155, 66)
+stats = ExtResource("9_w40i5")
+
+[node name="Crab2" parent="EnemyHandler" instance=ExtResource("2_agsc7")]
+position = Vector2(185, 80)
+stats = ExtResource("8_kd6yx")
+
+[node name="Crab3" parent="EnemyHandler" instance=ExtResource("2_agsc7")]
+position = Vector2(216, 65)
+stats = ExtResource("9_w40i5")
+
+[node name="PlayerHandler" type="Node" parent="." node_paths=PackedStringArray("hand")]
+script = ExtResource("12_icoan")
+hand = NodePath("../BattleUI/Hand")
+
+[node name="BattleUI" type="CanvasLayer" parent="." groups=["ui_layer"]]
+script = ExtResource("7_icoan")
+
+[node name="Hand" type="HBoxContainer" parent="BattleUI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -37.0
+offset_right = 75.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 6
+size_flags_vertical = 4
+alignment = 1
+script = ExtResource("2_0yh6x")
+
+[node name="ManaUI" parent="BattleUI" instance=ExtResource("11_fisqk")]
+char_stats = ExtResource("4_oiw7q")
+
+[node name="ToolTip" parent="BattleUI" instance=ExtResource("12_mxe8n")]
+offset_left = -55.0
+offset_top = 7.0
+offset_right = 55.0
+offset_bottom = 43.0
+
+[node name="EndTurnButton" type="Button" parent="BattleUI"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -20.0
+offset_right = -7.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("12_kd6yx")
+text = "End Turn"
+
+[node name="RedTint" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("15_n6gaa")
+
+[node name="TextureRect" type="TextureRect" parent="RedTint"]
+visible = false
+modulate = Color(0.651699, 6.41342e-06, 0.0225156, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_6ofp8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BattleOver" type="CanvasLayer" parent="."]
+
+[node name="BattleOverScreen" parent="BattleOver" instance=ExtResource("18_mvulk")]
+visible = false
+
+[connection signal="visibility_changed" from="RedTint" to="RedTint" method="_on_visibility_changed"]

@@ -1,0 +1,53 @@
+[gd_scene load_steps=14 format=3 uid="uid://cvv4222pebf7g"]
+
+[ext_resource type="Script" uid="uid://umr6wavgtqk0" path="res://scenes/enemy/enemy_action_picker.gd" id="1_ln50s"]
+[ext_resource type="Script" uid="uid://ba027l70lhfg3" path="res://enemies/crab/crab_attack_action.gd" id="2_7c7ak"]
+[ext_resource type="Texture2D" uid="uid://bfvi02kojsa00" path="res://art/tile_0103.png" id="3_jkgkf"]
+[ext_resource type="Script" uid="uid://beck8n5yxb368" path="res://enemies/crab/crab_block_action.gd" id="3_k7htt"]
+[ext_resource type="Script" uid="uid://cb1xqs2uc2wtl" path="res://enemies/crab/crab_mega_block_action.gd" id="4_jkgkf"]
+[ext_resource type="Script" uid="uid://jldowla5ufjp" path="res://custom_resources/intent.gd" id="4_vevhr"]
+[ext_resource type="AudioStream" uid="uid://de2ryat1pxq6" path="res://art/enemy_attack.ogg" id="5_duh8a"]
+[ext_resource type="Texture2D" uid="uid://oe7v35ii8vrs" path="res://art/tile_0102.png" id="6_vevhr"]
+[ext_resource type="Texture2D" uid="uid://bi6pfjs32f820" path="res://art/tile_0101.png" id="7_35y3d"]
+[ext_resource type="AudioStream" uid="uid://k8m4o3hlwm7l" path="res://art/enemy_block.ogg" id="8_35y3d"]
+
+[sub_resource type="Resource" id="Resource_k2iue"]
+script = ExtResource("4_vevhr")
+value = "5"
+icon = ExtResource("3_jkgkf")
+metadata/_custom_type_script = "uid://jldowla5ufjp"
+
+[sub_resource type="Resource" id="Resource_duh8a"]
+script = ExtResource("4_vevhr")
+value = ""
+icon = ExtResource("7_35y3d")
+metadata/_custom_type_script = "uid://jldowla5ufjp"
+
+[sub_resource type="Resource" id="Resource_35y3d"]
+script = ExtResource("4_vevhr")
+value = ""
+icon = ExtResource("6_vevhr")
+metadata/_custom_type_script = "uid://jldowla5ufjp"
+
+[node name="CarbEnemyAI" type="Node"]
+script = ExtResource("1_ln50s")
+
+[node name="AttackAction" type="Node" parent="."]
+script = ExtResource("2_7c7ak")
+intent = SubResource("Resource_k2iue")
+type = 1
+chance_weight = 1.0
+sound = ExtResource("5_duh8a")
+
+[node name="BlockAction" type="Node" parent="."]
+script = ExtResource("3_k7htt")
+block = 5
+intent = SubResource("Resource_duh8a")
+type = 1
+chance_weight = 1.0
+sound = ExtResource("8_35y3d")
+
+[node name="MegaBlockAction" type="Node" parent="."]
+script = ExtResource("4_jkgkf")
+intent = SubResource("Resource_35y3d")
+sound = ExtResource("8_35y3d")
