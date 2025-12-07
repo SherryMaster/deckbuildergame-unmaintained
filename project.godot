@@ -1,17 +1,9 @@
-; Engine configuration file.
-; It's best edited using the editor UI and not directly,
-; since the parameters that go here are not all obvious.
-;
-; Format:
-;   [section] ; section goes between []
-;   param=value ; assign values to parameters
-
 config_version=5
 
 [application]
 
-config/name="Deck Builder Game"
-run/main_scene="uid://c12whxl7c6xmq"
+config/name="Deck Builder Game - Old"
+run/main_scene="uid://ch6ebt200fuwd"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="uid://d3kwxmyanfh5h"
 
@@ -29,6 +21,10 @@ window/size/viewport_height=144
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/script-ide/plugin.cfg")
 
 [file_customization]
 

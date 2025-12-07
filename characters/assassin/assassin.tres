@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterStats" load_steps=4 format=3 uid="uid://0dhulflkr2q2"]
+
+[ext_resource type="Texture2D" uid="uid://cwf6dyi56tgo" path="res://art/tile_0088.png" id="1_5ffc8"]
+[ext_resource type="Script" uid="uid://b7jntdrgj8m38" path="res://custom_resources/character_stats.gd" id="2_paios"]
+[ext_resource type="Resource" uid="uid://bfcr3xmvqhaf7" path="res://characters/warrior/warrior_starting_deck.tres" id="3_cj03y"]
+
+[resource]
+script = ExtResource("2_paios")
+character_name = "Assassin"
+description = "Sneaky lil' boi."
+character_portrait = ExtResource("1_5ffc8")
+starting_deck = ExtResource("3_cj03y")
+cards_per_turn = 7
+max_mana = 3
+max_health = 27
+art = ExtResource("1_5ffc8")
+metadata/_custom_type_script = "uid://b7jntdrgj8m38"

@@ -25,8 +25,8 @@ size = Vector2(256, 94)
 
 [node name="Battle" type="Node2D"]
 script = ExtResource("1_kd6yx")
-char_stats = ExtResource("4_oiw7q")
 music = ExtResource("3_6ofp8")
+char_stats = ExtResource("4_oiw7q")
 
 [node name="Background" type="Sprite2D" parent="."]
 modulate = Color(0.370364, 0.370364, 0.370364, 1)

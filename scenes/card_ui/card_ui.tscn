@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://17stp6p3welj"]
+[gd_scene load_steps=17 format=3 uid="uid://17stp6p3welj"]
 
 [ext_resource type="Theme" uid="uid://b8tn7dab7sjcf" path="res://resources/themes/main_theme.tres" id="1_5x102"]
 [ext_resource type="Script" uid="uid://dqcsa40twsxp7" path="res://scenes/card_ui/card_ui.gd" id="1_els2s"]
 [ext_resource type="Texture2D" uid="uid://ck1t4hdip6xrl" path="res://art/tile_0119.png" id="3_ci03s"]
 [ext_resource type="StyleBox" uid="uid://dvydtyri42r5x" path="res://resources/themes/card_base_stylebox.tres" id="3_js3ux"]
 [ext_resource type="Script" uid="uid://thnwq6848apf" path="res://scenes/card_ui/card_state_machine.gd" id="3_psaan"]
+[ext_resource type="Script" uid="uid://vkr5lt3c7ik0" path="res://scenes/card_ui/card_holder.gd" id="3_qeblu"]
 [ext_resource type="Script" uid="uid://cbo0n8mlwg8ln" path="res://scenes/card_ui/card_states/card_base_state.gd" id="4_orrkt"]
 [ext_resource type="Script" uid="uid://mdp8q462um6y" path="res://scenes/card_ui/card_states/card_clicked_state.gd" id="5_yxx8x"]
 [ext_resource type="Script" uid="uid://cwrfwr2rn7drg" path="res://scenes/card_ui/card_states/card_dragging_state.gd" id="6_ci03s"]
@@ -14,28 +15,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1hm3"]
 size = Vector2(25, 30)
 
-[sub_resource type="Animation" id="Animation_js3ux"]
-resource_name = "entry"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Card:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(1e-05, 1e-05), Vector2(1.2, 1.2), Vector2(1, 1)]
-}
-
 [sub_resource type="Animation" id="Animation_qeblu"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Card:scale")
+tracks/0/path = NodePath("CardHolder:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -44,14 +29,79 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardHolder:free_hand")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardHolder:top_level")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
-[sub_resource type="Animation" id="Animation_opj8w"]
-resource_name = "exit"
+[sub_resource type="Animation" id="Animation_js3ux"]
+resource_name = "entry"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Card:scale")
+tracks/0/path = NodePath("CardHolder:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardHolder:free_hand")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardHolder:top_level")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_opj8w"]
+resource_name = "exit"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CardHolder:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -59,6 +109,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardHolder:free_hand")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_opj8w"]
@@ -71,27 +133,26 @@ _data = {
 [node name="Card_UI" type="Control"]
 custom_minimum_size = Vector2(25, 30)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -231.0
-offset_bottom = -114.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 25.0
+offset_bottom = 30.0
+pivot_offset = Vector2(12.5, 15)
 theme = ExtResource("1_5x102")
 script = ExtResource("1_els2s")
 
-[node name="Card" type="Control" parent="."]
+[node name="CardHolder" type="Control" parent="."]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(12, 15)
+pivot_offset = Vector2(12.5, 15)
 mouse_filter = 2
+script = ExtResource("3_qeblu")
 
-[node name="BG" type="Panel" parent="Card"]
+[node name="BG" type="Panel" parent="CardHolder"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -101,7 +162,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("3_js3ux")
 
-[node name="Cost" type="Label" parent="Card"]
+[node name="Cost" type="Label" parent="CardHolder"]
 layout_mode = 1
 offset_right = 10.0
 offset_bottom = 10.0
@@ -109,7 +170,7 @@ text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Card"]
+[node name="Icon" type="TextureRect" parent="CardHolder"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

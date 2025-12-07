@@ -11,7 +11,7 @@ func enter() -> void:
 	
 	card_ui.bg.set("theme_override_styles/panel", card_ui.BASE_STYLEBOX)
 	card_ui.reparent_requested.emit(card_ui)
-	card_ui.pivot_offset = Vector2.ZERO
+	card_ui.pivot_offset = card_ui.original_pivot_offset
 	Events.tooltip_hide_requested.emit()
 
 func on_gui_input(event: InputEvent) -> void:

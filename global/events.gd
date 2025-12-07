@@ -1,5 +1,8 @@
 extends Node
 
+func _ready() -> void:
+	Engine.time_scale = 1
+
 # Card
 signal card_drag_started(card_ui: CardUI)
 signal card_drag_ended(card_ui: CardUI)
@@ -24,3 +27,19 @@ signal enemy_turn_ended
 
 # Battle
 signal battle_over_screen_requested(message: String, type: BattleOverScreen.Type)
+signal battle_won
+
+# Map
+signal map_exited
+
+# Shop
+signal shop_exited
+
+# Campfire
+signal campfire_exited
+
+# Battle Reward
+signal battle_reward_exited
+
+# Treasure Room
+signal treasure_room_exited

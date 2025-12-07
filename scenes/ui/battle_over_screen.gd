@@ -8,7 +8,11 @@ enum Type {WIN, LOOSE}
 @onready var loose_button: Button = %LooseButton
 
 func _ready():
-	win_button.pressed.connect(get_tree().quit)
+	win_button.pressed.connect(
+		func(): 
+			MusicPlayer.stop()
+			Events.battle_won.emit()
+	)
 	loose_button.pressed.connect(get_tree().reload_current_scene)
 	Events.battle_over_screen_requested.connect(_on_battle_over_screen_requested)
 

@@ -22,11 +22,11 @@ const DRAGGING_STYLEBOX := preload("res://resources/themes/card_dragging_stylebo
 
 @onready var drop_point_detector: Area2D = $DropPointDetector
 @onready var card_state_machine: CardStateMachine = $CardStateMachine
-@onready var bg: Panel = $Card/BG
-@onready var cost: Label = $Card/Cost
-@onready var icon: TextureRect = $Card/Icon
+@onready var bg: Panel = $CardHolder/BG
+@onready var cost: Label = $CardHolder/Cost
+@onready var icon: TextureRect = $CardHolder/Icon
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-
+@onready var card_holder: Control = $CardHolder
 
 var original_index := 0
 var targets: Array[Node]
@@ -44,6 +44,7 @@ var playable := true:
 			icon.modulate = Color(1, 1, 1, 1)
 
 var disabled := false
+var original_pivot_offset: Vector2
 
 func _ready() -> void:
 	Events.card_aim_started.connect(_on_card_drag_or_aiming_started)
@@ -51,6 +52,8 @@ func _ready() -> void:
 	Events.card_drag_started.connect(_on_card_drag_or_aiming_started)
 	Events.card_drag_ended.connect(_on_card_drag_or_aim_started)
 	card_state_machine.init(self)
+	card_holder.global_position = global_position
+	original_pivot_offset = pivot_offset
 
 func animate_to_position(new_position: Vector2, duration: float) -> void:
 	tween = create_tween().set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
